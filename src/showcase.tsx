@@ -1,4 +1,4 @@
-import { useReveal, SwapWalletProvider, Button, Card, SectionHeader, Tag, Change, Header, Coin, Hero, TrustBar, Markets, Faq, Reveal, Play, faNum, formatPrice, REVEAL_CSS } from "../src";
+import { useReveal, Underline, UNDERLINE_CSS, STAGE_IN_CSS, SwapWalletProvider, Button, Card, SectionHeader, Tag, Change, Header, Coin, Hero, TrustBar, Markets, Faq, Reveal, Play, faNum, formatPrice, REVEAL_CSS } from "../src";
 import { Headset, ShieldCheck, Users, Wallet, Sparkles, TrendingUp, TrendingDown, ChevronDown } from "lucide-react";
 
 const NAV = [
@@ -26,13 +26,13 @@ export default function Showcase() {
   useReveal([]);
   return (
     <SwapWalletProvider>
-      <style>{REVEAL_CSS}</style>
+      <style>{REVEAL_CSS + UNDERLINE_CSS + STAGE_IN_CSS}</style>
       <Header brand={<Brand />} nav={NAV} loginHref="#" cta={{ label: "دریافت اپلیکیشن", href: "#" }} />
 
       <Hero
         badge={{ label: "سواپ‌ولت را به Claude و ChatGPT وصل کن", href: "#", marks: <Sparkles size={16} className="text-brand-ink" /> }}
         eyebrow="کیف پول و صرافی ارز دیجیتال"
-        title={<>رمزارز، برای استفاده‌ی <em className="not-italic text-brand-ink underline decoration-brand-ink/40 decoration-4 underline-offset-8">هر روز</em></>}
+        title={<>رمزارز، برای استفاده‌ی <Underline>هر روز</Underline></>}
         lead="با تومان بخر، فوری تبدیل کن و بدون کارمزد برای مخاطبین سواپ‌ولتی‌ات بفرست."
         primary={{ label: "شروع با سواپ‌ولت", href: "#" }}
         secondary={{ label: "مینی‌اپ تلگرام", href: "#", external: true }}
@@ -43,7 +43,7 @@ export default function Showcase() {
       <TrustBar
         items={[
           { icon: <Users size={18} />, title: "نیم میلیون کاربر", text: "تا امروز به سواپ‌ولت اعتماد کرده‌اند" },
-          { icon: <Headset size={18} />, title: "پشتیبانی ۲۴/۷", text: "دستیار هوشمند همیشه، کارشناسان هر روز" },
+          { icon: <Headset size={18} />, title: "پشتیبانی ۲۴/۷", text: "دستیار هوشمند همیشه، کارشناسان هر روز ۸ صبح تا ۱۲ شب" },
           { icon: <ShieldCheck size={18} />, title: "کیف پول سرد", text: "نگهداری بخش اصلی دارایی‌ها به‌صورت آفلاین" },
           { icon: <Wallet size={18} />, title: "عضو رسمی", badges: ["انجمن بلاک‌چین ایران", "نظام صنفی رایانه‌ای", "انجمن فین‌تک", "شرکت دانش‌بنیان"] },
         ]}
