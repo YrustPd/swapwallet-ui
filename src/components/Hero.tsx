@@ -13,7 +13,7 @@ export interface HeroProps {
   primary: { label: string; href: string };
   secondary: { label: string; href: string; external?: boolean };
   note?: string;
-  coin?: { src: string; src2?: string; poster?: string };
+  coin?: { src: string; srcHq?: string; src2?: string; src2Hq?: string; poster?: string };
 }
 
 /**

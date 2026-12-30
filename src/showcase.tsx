@@ -37,7 +37,7 @@ export default function Showcase() {
         primary={{ label: "شروع با سواپ‌ولت", href: "#" }}
         secondary={{ label: "مینی‌اپ تلگرام", href: "#", external: true }}
         note="انتقال‌های داخلی بین کاربران سواپ‌ولت رایگان است؛ برداشت روی بلاک‌چین کارمزد دارد."
-        coin={{ src: "/hero/coinflip-crypto-2-light.webm#t=1.02", src2: "/hero/coinflip-2-light.webm", poster: "/hero/coinflip-poster.webp" }}
+        coin={{ src: "/hero/coinflip-crypto-2-light.webm#t=1.02", srcHq: "/hero/coinflip-crypto-2-hq.webm#t=1.02", src2: "/hero/coinflip-2-light.webm", src2Hq: "/hero/coinflip-2-hq.webm", poster: "/hero/coinflip-poster.webp" }}
       />
 
       <TrustBar
