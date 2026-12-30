@@ -14,3 +14,4 @@ export type { MarketsProps, Mover, FaqItem } from "./components/Markets";
 export { Underline, UNDERLINE_CSS } from "./components/Underline";
 export { HERO_CSS } from "./components/Hero";
 export { ClaudeMark, OpenAIMark, McpMarks } from "./components/BrandMarks";
+export { Users, Headset, ShieldCheck, Landmark } from "./components/TrustIcons";

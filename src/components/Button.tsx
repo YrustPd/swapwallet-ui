@@ -18,10 +18,11 @@ const base =
   "transition-[transform,box-shadow,background,border-color] duration-150 active:scale-[.97] " +
   "[transition-timing-function:var(--ease-out)] disabled:opacity-50 disabled:pointer-events-none";
 
+// exact: .btn{padding:.62rem 1.25rem;font-size:.95rem} .btn-lg{padding:.82rem 1.7rem;font-size:1.05rem}
 const sizes: Record<Size, string> = {
-  sm: "px-3 py-1.5 text-[.85rem]",
-  md: "px-5 py-[.62rem] text-[.95rem]",
-  lg: "px-7 py-[.82rem] text-[1.05rem]",
+  sm: "px-[.9rem] py-[.4rem] text-[.85rem]",
+  md: "px-[1.25rem] py-[.62rem] text-[.95rem]",
+  lg: "px-[1.7rem] py-[.82rem] text-[1.05rem]",
 };
 
 const variants: Record<Variant, string> = {

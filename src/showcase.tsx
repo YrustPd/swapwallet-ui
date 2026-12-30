@@ -1,5 +1,6 @@
 import { useReveal, Underline, UNDERLINE_CSS, HERO_CSS, McpMarks, SwapWalletProvider, Button, Card, SectionHeader, Tag, Change, Header, Coin, Hero, TrustBar, Markets, Faq, Reveal, Play, faNum, formatPrice, REVEAL_CSS } from "../src";
-import { Headset, ShieldCheck, Users, Wallet, Sparkles, TrendingUp, TrendingDown, ChevronDown } from "lucide-react";
+import { Sparkles, TrendingUp, TrendingDown, ChevronDown } from "lucide-react";
+import { Users, Headset, ShieldCheck, Landmark } from "./components/TrustIcons";
 
 const NAV = [
   { label: "خرید ارز دیجیتال", children: [{ title: "همه", href: "#" }, { title: "کاردانا", href: "#" }, { title: "پیشتترین رشد", href: "#" }] },
@@ -42,10 +43,10 @@ export default function Showcase() {
 
       <TrustBar
         items={[
-          { icon: <Users size={18} />, title: "نیم میلیون کاربر", text: "تا امروز به سواپ‌ولت اعتماد کرده‌اند" },
-          { icon: <Headset size={18} />, title: "پشتیبانی ۲۴/۷", text: "دستیار هوشمند همیشه، کارشناسان هر روز ۸ صبح تا ۱۲ شب" },
-          { icon: <ShieldCheck size={18} />, title: "کیف پول سرد", text: "نگهداری بخش اصلی دارایی‌ها به‌صورت آفلاین" },
-          { icon: <Wallet size={18} />, title: "عضو رسمی", badges: ["انجمن بلاک‌چین ایران", "نظام صنفی رایانه‌ای", "انجمن فین‌تک", "شرکت دانش‌بنیان"] },
+          { icon: <Users />, title: "نیم میلیون کاربر", text: "تا امروز به سواپ‌ولت اعتماد کرده‌اند" },
+          { icon: <Headset />, title: "پشتیبانی ۲۴/۷", text: "دستیار هوشمند همیشه، کارشناسان هر روز ۸ صبح تا ۱۲ شب" },
+          { icon: <ShieldCheck />, title: "کیف پول سرد", text: "نگهداری بخش اصلی دارایی‌ها به‌صورت آفلاین" },
+          { icon: <Landmark />, title: "عضو رسمی", badges: ["انجمن بلاک‌چین ایران", "نظام صنفی رایانه‌ای", "انجمن فین‌تک", "شرکت دانش‌بنیان"] },
         ]}
       />
 
