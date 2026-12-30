@@ -1,0 +1,138 @@
+import { useReveal, SwapWalletProvider, Button, Card, SectionHeader, Tag, Change, Header, Coin, Hero, TrustBar, Markets, Faq, Reveal, Play, faNum, formatPrice, REVEAL_CSS } from "../src";
+import { Headset, ShieldCheck, Users, Wallet, Sparkles, TrendingUp, TrendingDown, ChevronDown } from "lucide-react";
+
+const NAV = [
+  { label: "خرید ارز دیجیتال", children: [{ title: "همه", href: "#" }, { title: "کاردانا", href: "#" }, { title: "پیشتترین رشد", href: "#" }] },
+  { label: "فروشگاه", children: [{ title: "گیفت کارت", href: "#" }, { title: "بازی و گیمینگ", href: "#" }, { title: "پرمیوم و اشتراک", href: "#" }] },
+  { label: "راهنما", children: [{ title: "تماس با ما", href: "#" }, { title: "قیمت لحظه‌ای ارزها", href: "#" }, { title: "دفتر مرکزی", href: "#" }] },
+];
+
+// snapshot of the live site's home page at capture time
+const P: Record<string, [number, number]> = { ETH: [468407632, 1.15], TON: [203774, -2.42], BTC: [14457546851, 0.15], SOL: [17896456, 0.71], USDT: [297481, 0], STRK: [19080, 18.18], ZEC: [279893923, 15.98], MAGIC: [21775, 14.37], PENGU: [1089, 13.9], WIF: [36560, 13.27], STORJ: [1308, -16.98], TAO: [49384820, -5.72], TEL: [361.14, -5.3], HYPE: [19287180, -4.7], MUON: [213454516, -4.62] };
+const PNG = new Set(["STRK","ZEC","MAGIC","WIF","STORJ","TAO","TEL","HYPE","MUON"]);
+const MOVERS = (names: [string, string, string][]) =>
+  names.map(([s, n, c]) => ({ symbol: s, name: n, icon: `/img/coins/${s}.${PNG.has(s) ? "png" : "svg"}`, color: c, price: formatPrice(P[s][0]), change: P[s][1] }));
+
+function Brand() {
+  return (
+    <>
+      <span aria-hidden className="block size-[28.8px] bg-ink" style={{ WebkitMask: "url(/img/swapwallet-mark.svg) 50%/contain no-repeat", mask: "url(/img/swapwallet-mark.svg) 50%/contain no-repeat" }} />
+      <span>سواپ‌ولت</span>
+    </>
+  );
+}
+
+export default function Showcase() {
+  useReveal([]);
+  return (
+    <SwapWalletProvider>
+      <style>{REVEAL_CSS}</style>
+      <Header brand={<Brand />} nav={NAV} loginHref="#" cta={{ label: "دریافت اپلیکیشن", href: "#" }} />
+
+      <Hero
+        badge={{ label: "سواپ‌ولت را به Claude و ChatGPT وصل کن", href: "#", marks: <Sparkles size={16} className="text-brand-ink" /> }}
+        eyebrow="کیف پول و صرافی ارز دیجیتال"
+        title={<>رمزارز، برای استفاده‌ی <em className="not-italic text-brand-ink underline decoration-brand-ink/40 decoration-4 underline-offset-8">هر روز</em></>}
+        lead="با تومان بخر، فوری تبدیل کن و بدون کارمزد برای مخاطبین سواپ‌ولتی‌ات بفرست."
+        primary={{ label: "شروع با سواپ‌ولت", href: "#" }}
+        secondary={{ label: "مینی‌اپ تلگرام", href: "#", external: true }}
+        note="انتقال‌های داخلی بین کاربران سواپ‌ولت رایگان است؛ برداشت روی بلاک‌چین کارمزد دارد."
+        coin={{ src: "/hero/coinflip-crypto-2-light.webm#t=1.02", src2: "/hero/coinflip-2-light.webm", poster: "/hero/coinflip-poster.webp" }}
+      />
+
+      <TrustBar
+        items={[
+          { icon: <Users size={18} />, title: "نیم میلیون کاربر", text: "تا امروز به سواپ‌ولت اعتماد کرده‌اند" },
+          { icon: <Headset size={18} />, title: "پشتیبانی ۲۴/۷", text: "دستیار هوشمند همیشه، کارشناسان هر روز" },
+          { icon: <ShieldCheck size={18} />, title: "کیف پول سرد", text: "نگهداری بخش اصلی دارایی‌ها به‌صورت آفلاین" },
+          { icon: <Wallet size={18} />, title: "عضو رسمی", badges: ["انجمن بلاک‌چین ایران", "نظام صنفی رایانه‌ای", "انجمن فین‌تک", "شرکت دانش‌بنیان"] },
+        ]}
+      />
+
+      <Markets
+        eyebrow="بازار"
+        title="قیمت لحظه‌ای، به تومان"
+        lead="محبوب‌ترین‌ها و پرتحرک‌ترین‌های ۲۴ ساعت گذشته؛ برای نمودار و جزئیات، روی هر ارز بزن."
+        action={{ label: "همهٔ قیمت‌ها", href: "#" }}
+        cards={[
+          { title: "محبوب‌ترین‌ها", icon: "popular", movers: MOVERS([["ETH", "اتریوم", "#627EEA"], ["TON", "گرام (تون‌کوین)", "#0098EA"], ["BTC", "بیت‌کوین", "#F7931A"], ["SOL", "سولانا", "#9945FF"], ["USDT", "تتر (دلار)", "#26A17B"]]) },
+          { title: "بیشترین رشد ۲۴ ساعته", icon: "up", movers: MOVERS([["STRK", "استارک نت", "#FF4C4C"], ["ZEC", "زی‌کش", "#F4B728"], ["MAGIC", "مجیک", "#D4091F"], ["PENGU", "پاجی پنگوئنز", "#81ABFF"], ["WIF", "ویف", "#9B30FF"]]) },
+          { title: "بیشترین افت ۲۴ ساعته", icon: "down", movers: MOVERS([["STORJ", "استورج", "#2683FF"], ["TAO", "بیت تنسور", "#5741D9"], ["TEL", "تل‌کوین", "#00A8E0"], ["HYPE", "هایپرلیکویید", "#66FF99"], ["MUON", "مایکرون", "#5E5B68"]]) },
+        ]}
+        foot={<>دنبال ارز دیگری هستی؟ <a href="#" className="text-brand-ink font-bold">فهرست کامل ارزها</a></>}
+      />
+
+      <section className="py-14 border-t border-hairline-2">
+        <div className="container-page">
+          <SectionHeader eyebrow="یک کیف پول" title="یک موجودی، چهار کاربرد" lead="پولت در سواپ‌ولت بی‌کار نمی‌ماند: می‌خری، تبدیل می‌کنی، می‌فرستی و همان‌جا خرجش می‌کنی؛ همه از یک موجودی." row />
+          <div className="grid gap-4 md:grid-cols-3 mt-8">
+            {[
+              { n: "۱", t: "باکس ساده", d: "پول سفر یا روز مبادا را جدا نگه دار؛ بدون معامله و بدون کارمزد." },
+              { n: "۲", t: "سبد رمزارز", d: "تا ۱۰ رمزارز و توکن سهام را با سهم دلخواه بچین و با تومان یا تتر یک‌جا بخر." },
+              { n: "۳", t: "ارسال آنی", d: "مثل فرستادن یک پیام: داخلی، همان لحظه و همیشه بدون کارمزد." },
+            ].map((c, i) => (
+              <Card key={c.n} hover as="article" className="p-6">
+                <span className="absolute top-4 end-5 font-display text-[1.15rem] font-bold text-[color-mix(in_srgb,var(--color-brand)_50%,var(--color-faint))]">{c.n}</span>
+                <h3 className="text-[1.22rem]">{c.t}</h3>
+                <p className="text-muted flex-1 text-[.95rem]">{c.d}</p>
+                <a href="#" className="inline-flex items-center gap-1 text-brand-ink text-[.92rem] font-bold">بیشتر <ChevronDown size={16} className="rtl:-rotate-90 -rotate-90" /></a>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Faq
+        title="سؤال‌های پرتکرار"
+        items={[
+          { q: "سواپ‌ولت کیف پول است یا صرافی؟", a: "هر دو در یک درک اپلیکیشن: سواپ‌ولت ترکیبی از کیف پول رمزارز، صرافی و درگاه پرداخت است؛ یعنی می‌توانی با تومان بخرید، بفروشی یا تبدیل کنی و همین دارایی‌ها را در حساب خودت نگهداری کنی." },
+          { q: "کدام انتقال‌ها رایگان است؟", a: "تمام انتقال‌های داخلی بین کاربران سواپ‌ولت رایگان است." },
+          { q: "انتقال داخلی چیست؟", a: "انتقالی که بین دو حساب سواپ‌ولت انجام می‌شود؛ بدون کارمزد و همان لحظه." },
+        ]}
+        more={<>جواب سؤالت را پیدا نکردی؟ <a href="#" className="text-brand-ink font-bold">مرکز راهنمای سواپ‌ولت</a></>}
+      />
+
+      {/* Component gallery */}
+      <section className="py-14 border-t border-hairline-2">
+        <div className="container-page grid gap-8">
+          <SectionHeader eyebrow="گالری" title="کامپوننت‌ها" lead="همه‌ی قطعات سیستم دیزاین با props پیش‌فرض" row />
+          <Card className="p-6 gap-5">
+            <h3 className="text-lg">Button</h3>
+            <div className="flex flex-wrap gap-3 items-center">
+              <Button>primary</Button>
+              <Button variant="ghost">ghost</Button>
+              <Button variant="telegram">telegram</Button>
+              <Button variant="cta">cta</Button>
+              <Button size="sm" variant="ghost">sm</Button>
+              <Button size="lg">lg</Button>
+            </div>
+          </Card>
+          <Card className="p-6 gap-5">
+            <h3 className="text-lg">Tag · Change · Numbers</h3>
+            <div className="flex flex-wrap gap-2 items-center">
+              <Tag>اشتراک</Tag><Tag tone="brand">تازه</Tag><Tag tone="success">آنی</Tag><Tag tone="warn">به‌زودی</Tag>
+              <Change dir="up" value="+۱٫۱۵٪" /><Change dir="down" value="−۲٫۴۲٪" /><Change dir="flat" value="۰٪" />
+              <span className="tabular text-ink text-xl">{formatPrice(14525215848)}</span>
+              <span className="text-muted">faNum(1405) → {faNum(1405)}</span>
+            </div>
+          </Card>
+          <Card className="p-6 gap-5">
+            <h3 className="text-lg">Reveal · Play</h3>
+            <Reveal delay={100}><p className="text-muted">این بلوک با scroll ظاهر شده (translateY + opacity .7s ease-out)</p></Reveal>
+            <Play><p className="text-muted" data-play-demo>Play wrapper: data-play روی والد</p></Play>
+          </Card>
+        </div>
+      </section>
+
+      <footer className="border-t border-hairline py-10">
+        <div className="container-page flex flex-wrap items-center justify-between gap-6 text-muted text-sm">
+          <div className="flex items-center gap-2 text-ink font-semibold"><Brand /></div>
+          <nav className="flex flex-wrap gap-5">
+            <a href="#">درباره ما</a><a href="#">قیمت‌ها</a><a href="#">وبلاگ</a><a href="#">تماس با ما</a>
+          </nav>
+          <span>© ۲۰۲۶ سواپ‌ولت</span>
+        </div>
+      </footer>
+    </SwapWalletProvider>
+  );
+}

@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ===== EXACT SWAPWALLE T FONTS (self-hosted) ===== */
+@font-face {
+  font-family: "azarmehr";
+  src: url("/fonts/AzarMehr-Regular.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "azarmehr";
+  src: url("/fonts/AzarMehr-Bold.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "azarmehr Fallback";
+  src: local("Arial");
+  ascent-override: 129.47%;
+  descent-override: 63.61%;
+  line-gap-override: 0%;
+  size-adjust: 96.92%;
+}
+@font-face {
+  unicode-range: U+0-2F, U+3A-40, U+5B-60, U+7B-BF, U+D7, U+F7, U+250-10FFFF;
+  font-family: "pinar";
+  src: url("/fonts/Pinar-DS2-Bold.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "plexSans";
+  src: url("/fonts/IBMPlexSans-Variable.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "plexSans Fallback";
+  src: local("Arial");
+  ascent-override: 101.35%;
+  descent-override: 27.19%;
+  line-gap-override: 0%;
+  size-adjust: 101.13%;
+}
+@font-face {
+  font-family: "plexMono";
+  src: url("/fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "plexMono";
+  src: url("/fonts/IBMPlexMono-Medium.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: "plexMono Fallback";
+  src: local("Arial");
+  ascent-override: 77.95%;
+  descent-override: 20.91%;
+  line-gap-override: 0%;
+  size-adjust: 131.49%;
+}
+/* Tabular digits for prices (Latin digits + Persian forms) */
+@font-face {
+  unicode-range: U+24, U+2C, U+2E, U+30-39, U+66A-66C, U+6F0-6F9;
+  font-family: "PriceNum";
+  src: url("/fonts/PriceNum.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== DESIGN TOKENS — captured 1:1 from swapwallet.app ===== */
+@theme {
+  --font-sans: "azarmehr", "azarmehr Fallback", Tahoma, system-ui, -apple-system, sans-serif;
+  --font-display: "pinar", "azarmehr", "azarmehr Fallback", Tahoma, system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "Menlo", "Consolas", monospace;
+  --font-price: "PriceNum", "azarmehr", "azarmehr Fallback", sans-serif;
+
+  /* Surfaces (dark is the live site's default; light mirrors the original light theme) */
+  --color-bg: #09090b;
+  --color-tint: #131316;
+  --color-surface: #18181b;
+  --color-ink: #fafafa;
+  --color-text: #d4d4d8;
+  --color-muted: #a1a1aa;
+  --color-faint: #71717a;
+  --color-hairline: #27272a;
+  --color-hairline-2: #1e1e21;
+  --color-scrim: #000000;
+
+  /* Brand */
+  --color-brand: #3d82ff;
+  --color-brand-ink: #7aa9ff;
+  --color-brand-soft: #1b1b1f;
+
+  /* Semantic */
+  --color-up: #34d399;
+  --color-down: #f87171;
+  --color-warn: #fbbf24;
+  --color-warn-bg: #211a0e;
+  --color-warn-hairline: #3f3218;
+
+  /* CTA */
+  --color-cta: #fafafa;
+  --color-cta-hover: #ffffff;
+  --color-cta-fg: #09090b;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 26px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px #0006;
+  --shadow-md: 0 2px 6px #00000059, 0 18px 44px -22px #000000b3;
+  --shadow-lg: 0 40px 80px -32px #000c;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Layout */
+  --container-page: min(90rem, 94vw);
+  --measure: 50rem;
+
+  /* Coin palette (used by badges / charts) */
+  --color-coin-usdt: #26a17b;
+  --color-coin-btc: #f7931a;
+  --color-coin-eth: #627eea;
+  --color-coin-ton: #0098ea;
+  --color-coin-sol: #9945ff;
+}
+
+/* Light theme — the original flips these on [data-theme=light] */
+[data-theme="light"] {
+  --color-bg: #f5f8fd;
+  --color-tint: #eaf1fb;
+  --color-surface: #ffffff;
+  --color-ink: #0d2240;
+  --color-text: #1f3a5c;
+  --color-muted: #5a6b82;
+  --color-faint: #93a1b5;
+  --color-hairline: #e2e9f4;
+  --color-hairline-2: #eef3fa;
+  --color-scrim: #0d2240;
+  --color-brand: #1463f6;
+  --color-brand-ink: #0d52d4;
+  --color-brand-soft: #e7efff;
+  --color-up: #16a34a;
+  --color-down: #dc2626;
+  --color-warn: #b45309;
+  --color-warn-bg: #fff7ea;
+  --color-warn-hairline: #f4dcae;
+  --color-cta: #0d2240;
+  --color-cta-hover: #0a1c36;
+  --color-cta-fg: #ffffff;
+  --shadow-sm: 0 1px 2px #0d22400f;
+  --shadow-md: 0 2px 6px #0d22400d, 0 18px 44px -22px #0d224047;
+  --shadow-lg: 0 40px 80px -32px #0d224052;
+  color-scheme: light;
+}
+
+/* ===== BASE (matches the original's base rules) ===== */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizelegibility;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1 0 auto;
+}
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.24;
+}
+h1 {
+  letter-spacing: -0.02em;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  line-height: 1.16;
+}
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+h3 {
+  font-size: 1.3rem;
+}
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+::selection {
+  background: color-mix(in srgb, var(--color-brand) 22%, transparent);
+}
+
+/* ===== UTILITIES (the original's semantic helpers, as Tailwind classes) ===== */
+@utility container-page {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: 24px;
+  @media (max-width: 860px) {
+    max-width: 100%;
+    padding-inline: 16px;
+  }
+}
+@utility eyebrow {
+  color: var(--color-brand-ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+@utility lead {
+  color: var(--color-muted);
+  max-width: 40rem;
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.75;
+}
+@utility tabular {
+  font-family: var(--font-price);
+  font-variant-numeric: tabular-nums;
+}
