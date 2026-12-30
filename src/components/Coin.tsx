@@ -11,7 +11,8 @@ export interface CoinProps {
   autoplay?: boolean;
 }
 
-const SIZES = { sm: "w-40", md: "w-[30rem] max-w-full", lg: "w-[32rem] max-w-full" };
+// exact .hero-coin{inline-size:min(30rem,100%)} — never wider than its column, or the video overflows
+const SIZES = { sm: "w-40", md: "w-[min(30rem,100%)]", lg: "w-[min(32rem,100%)]" };
 
 /**
  * Spinning hero coin. Mirrors the original <HeroCoin/> behaviour:

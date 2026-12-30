@@ -1,4 +1,4 @@
-import { useReveal, Underline, UNDERLINE_CSS, STAGE_IN_CSS, SwapWalletProvider, Button, Card, SectionHeader, Tag, Change, Header, Coin, Hero, TrustBar, Markets, Faq, Reveal, Play, faNum, formatPrice, REVEAL_CSS } from "../src";
+import { useReveal, Underline, UNDERLINE_CSS, HERO_CSS, McpMarks, SwapWalletProvider, Button, Card, SectionHeader, Tag, Change, Header, Coin, Hero, TrustBar, Markets, Faq, Reveal, Play, faNum, formatPrice, REVEAL_CSS } from "../src";
 import { Headset, ShieldCheck, Users, Wallet, Sparkles, TrendingUp, TrendingDown, ChevronDown } from "lucide-react";
 
 const NAV = [
@@ -26,11 +26,11 @@ export default function Showcase() {
   useReveal([]);
   return (
     <SwapWalletProvider>
-      <style>{REVEAL_CSS + UNDERLINE_CSS + STAGE_IN_CSS}</style>
+      <style>{REVEAL_CSS + UNDERLINE_CSS + HERO_CSS}</style>
       <Header brand={<Brand />} nav={NAV} loginHref="#" cta={{ label: "دریافت اپلیکیشن", href: "#" }} />
 
       <Hero
-        badge={{ label: "سواپ‌ولت را به Claude و ChatGPT وصل کن", href: "#", marks: <Sparkles size={16} className="text-brand-ink" /> }}
+        badge={{ label: "سواپ‌ولت را به Claude و ChatGPT وصل کن", href: "#", marks: <McpMarks /> }}
         eyebrow="کیف پول و صرافی ارز دیجیتال"
         title={<>رمزارز، برای استفاده‌ی <Underline>هر روز</Underline></>}
         lead="با تومان بخر، فوری تبدیل کن و بدون کارمزد برای مخاطبین سواپ‌ولتی‌ات بفرست."

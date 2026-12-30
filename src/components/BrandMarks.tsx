@@ -18,7 +18,7 @@ export function OpenAIMark({ size = 12 }: { size?: number }) {
 /** Overlapping avatar pair, exact .hero-mcp-marks */
 export function McpMarks() {
   return (
-    <span className="inline-flex items-center">
+    <span className="inline-flex items-center h-[1.6rem]">
       <span className="relative z-10 grid place-items-center size-[1.6rem] rounded-full bg-[#d97757] text-white ring-2 ring-surface"><ClaudeMark /></span>
       <span className="grid place-items-center size-[1.6rem] rounded-full bg-white text-[#0d0d0d] ring-2 ring-surface" style={{ marginInlineStart: "-.45rem" }}><OpenAIMark /></span>
     </span>

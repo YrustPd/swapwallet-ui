@@ -12,5 +12,5 @@ export type { CoinProps } from "./components/Coin";
 export type { HeroProps, TrustItem } from "./components/Hero";
 export type { MarketsProps, Mover, FaqItem } from "./components/Markets";
 export { Underline, UNDERLINE_CSS } from "./components/Underline";
-export { STAGE_IN_CSS } from "./components/Hero";
+export { HERO_CSS } from "./components/Hero";
 export { ClaudeMark, OpenAIMark, McpMarks } from "./components/BrandMarks";
