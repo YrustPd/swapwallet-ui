@@ -14,8 +14,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-transparent font-bold cursor-pointer select-none " +
-  "transition-[transform,box-shadow,background,border-color] duration-150 active:scale-[.97] " +
+  "inline-flex items-center justify-center gap-2 rounded-[999px] border border-transparent font-bold cursor-pointer select-none " +
+  "transition-[transform,box-shadow,background,border-color] duration-150 active:scale-[.97] [transition-timing-function:var(--ease-out)] " +
   "[transition-timing-function:var(--ease-out)] disabled:opacity-50 disabled:pointer-events-none";
 
 // exact: .btn{padding:.62rem 1.25rem;font-size:.95rem} .btn-lg{padding:.82rem 1.7rem;font-size:1.05rem}
