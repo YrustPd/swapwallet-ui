@@ -15,3 +15,6 @@ export { Underline, UNDERLINE_CSS } from "./components/Underline";
 export { HERO_CSS } from "./components/Hero";
 export { ClaudeMark, OpenAIMark, McpMarks } from "./components/BrandMarks";
 export { Users, Headset, ShieldCheck, Landmark } from "./components/TrustIcons";
+export { Uses, StepLink, USES_CSS } from "./components/Uses";
+export type { UsesProps, UseStep } from "./components/Uses";
+export { MiniBuy, MiniSwap, MiniSend, MiniShop, TGM_CSS } from "./components/MiniApps";

@@ -1,4 +1,4 @@
-import { useReveal, Underline, UNDERLINE_CSS, HERO_CSS, MARKETS_CSS, McpMarks, SwapWalletProvider, Button, Card, SectionHeader, Tag, Change, Header, Coin, Hero, TrustBar, Markets, Faq, Reveal, Play, faNum, formatPrice, REVEAL_CSS } from "../src";
+import { useReveal, Underline, UNDERLINE_CSS, HERO_CSS, MARKETS_CSS, USES_CSS, TGM_CSS, McpMarks, Uses, StepLink, MiniBuy, MiniSwap, MiniSend, MiniShop, SwapWalletProvider, Button, Card, SectionHeader, Tag, Change, Header, Coin, Hero, TrustBar, Markets, Faq, Reveal, Play, faNum, formatPrice, REVEAL_CSS } from "../src";
 import { Sparkles, TrendingUp, TrendingDown, ChevronDown } from "lucide-react";
 import { Users, Headset, ShieldCheck, Landmark } from "./components/TrustIcons";
 
@@ -27,7 +27,7 @@ export default function Showcase() {
   useReveal([]);
   return (
     <SwapWalletProvider>
-      <style>{REVEAL_CSS + UNDERLINE_CSS + HERO_CSS + MARKETS_CSS}</style>
+      <style>{REVEAL_CSS + UNDERLINE_CSS + HERO_CSS + MARKETS_CSS + USES_CSS + TGM_CSS}</style>
       <Header brand={<Brand />} nav={NAV} loginHref="#" cta={{ label: "دریافت اپلیکیشن", href: "#" }} />
 
       <Hero
@@ -63,25 +63,21 @@ export default function Showcase() {
         foot={<>دنبال ارز دیگری هستی؟ <a href="#" className="text-brand-ink font-bold">فهرست کامل ارزها</a></>}
       />
 
-      <section className="py-14 border-t border-hairline-2">
-        <div className="container-page">
-          <SectionHeader eyebrow="یک کیف پول" title="یک موجودی، چهار کاربرد" lead="پولت در سواپ‌ولت بی‌کار نمی‌ماند: می‌خری، تبدیل می‌کنی، می‌فرستی و همان‌جا خرجش می‌کنی؛ همه از یک موجودی." row />
-          <div className="grid gap-4 md:grid-cols-3 mt-8">
-            {[
-              { n: "۱", t: "باکس ساده", d: "پول سفر یا روز مبادا را جدا نگه دار؛ بدون معامله و بدون کارمزد." },
-              { n: "۲", t: "سبد رمزارز", d: "تا ۱۰ رمزارز و توکن سهام را با سهم دلخواه بچین و با تومان یا تتر یک‌جا بخر." },
-              { n: "۳", t: "ارسال آنی", d: "مثل فرستادن یک پیام: داخلی، همان لحظه و همیشه بدون کارمزد." },
-            ].map((c, i) => (
-              <Card key={c.n} hover as="article" className="p-6">
-                <span className="absolute top-4 end-5 font-display text-[1.15rem] font-bold text-[color-mix(in_srgb,var(--color-brand)_50%,var(--color-faint))]">{c.n}</span>
-                <h3 className="text-[1.22rem]">{c.t}</h3>
-                <p className="text-muted flex-1 text-[.95rem]">{c.d}</p>
-                <a href="#" className="inline-flex items-center gap-1 text-brand-ink text-[.92rem] font-bold">بیشتر <ChevronDown size={16} className="rtl:-rotate-90 -rotate-90" /></a>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Uses
+        eyebrow="یک کیف پول"
+        title="یک موجودی، چهار کاربرد"
+        lead="پولت در سواپ‌ولت بی‌کار نمی‌ماند: می‌خری، تبدیل می‌کنی، می‌فرستی و همان‌جا خرجش می‌کنی؛ همه از یک موجودی."
+        steps={[
+          { title: "با تومان بخر", body: <><p>واریز تومانی، خرید در چند لحظه؛ از تتر و بیت‌کوین تا ده‌ها ارز دیگر، با نرخ شفاف پیش از تأیید.</p><StepLink href="#">خرید تتر</StepLink></>,
+            screen: <MiniBuy title="خرید سریع تتر (دلار)" coin="/img/coins/USDT.svg" priceLabel="قیمت لحظه‌ای تتر (دلار) ≈ ۲۹۷,۴۸۱ تومان" amount="5,000,000" usd="16.807" /> },
+          { title: "آنی تبدیل کن", body: <><p>هر دارایی را در چند ثانیه به دارایی دیگر تبدیل کن؛ بدون دفتر سفارش و بدون انتظار.</p><StepLink href="#">قیمت‌های لحظه‌ای</StepLink></>,
+            screen: <MiniSwap pay={{ coin: "USDT", icon: "/img/coins/USDT.svg", amt: "50" }} receive={{ coin: "IRT", icon: "/img/coins/IRT.png", amt: "14,874,050" }} payBal="1,250.00" receiveBal="8,420,000" rate="297,481" fee="0.2" /> },
+          { title: "به مخاطبینت بفرست", body: <><p>مثل فرستادن یک پیام: داخلی، همان لحظه و همیشه بدون کارمزد.</p><StepLink href="#">چطور کار می‌کند</StepLink></>,
+            screen: <MiniSend name="مهدی رضایی" handle="mahdi_rz" history={[{ when: "۸ دی ۰۵ - ۰۹:۱۲", amt: "50", dir: "in" }, { when: "۵ دی ۰۵ - ۲۱:۴۰", amt: "25", dir: "out" }, { when: "۲۷ آذر ۰۵ - ۰۸:۱۵", amt: "12", dir: "in" }]} /> },
+          { title: "از همان موجودی خرج کن", body: <><p>گیفت‌کارت و اشتراک‌های خارجی را با موجودی تومانی یا تتری‌ات بخر، بدون ویزا کارت.</p><StepLink href="#">فروشگاه سواپ‌ولت</StepLink></>,
+            screen: <MiniShop products={[{ name: "تلگرام پرمیوم", img: "/img/shop/telegram-premium.jpg", price: "۳٬۸۹۵٬۰۰۰" }, { name: "تلگرام استارز", img: "/img/shop/telegram-stars.jpg", price: "۴۹۴٬۰۰۰" }, { name: "اسپاتیفای", img: "/img/shop/spotify.jpg", price: "۹۵۹٬۰۰۰" }]} /> },
+        ]}
+      />
 
       <Faq
         title="سؤال‌های پرتکرار"
